@@ -112,3 +112,19 @@ def test_ascii_parentheses_rows_parse():
 def test_schedule_without_rows_is_an_error():
     with pytest.raises(ScheduleError, match="no week rows"):
         parse_schedule("Start 2026-11-30\n\nnothing here\n")
+
+
+# Found during verification: OneDrive marks synced folders in _site/ read-only, and rmtree then fails on Windows.
+def test_clear_removes_read_only_entries(tmp_path):
+    import os
+    import stat
+
+    from build_site import _clear
+
+    out = tmp_path / "_site"
+    (out / "gallery").mkdir(parents=True)
+    (out / "gallery" / "a.html").write_text("x", encoding="utf-8")
+    os.chmod(out / "gallery" / "a.html", stat.S_IREAD)
+    os.chmod(out / "gallery", stat.S_IREAD | stat.S_IEXEC)
+    _clear(out)
+    assert not out.exists()

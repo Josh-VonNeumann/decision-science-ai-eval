@@ -10,6 +10,7 @@ import argparse
 import html
 import os
 import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -117,6 +118,20 @@ def export_page(meta: PageMeta, kind: Literal["gallery", "article"], out: Path) 
     return dest
 
 
+def _make_writable_and_retry(func, path, exc) -> None:
+    for p in (path, os.path.dirname(path)):
+        try:
+            os.chmod(p, stat.S_IREAD | stat.S_IWRITE | stat.S_IEXEC)
+        except OSError:
+            pass
+    func(path)
+
+
+def _clear(out: Path) -> None:
+    """Delete a previous build. OneDrive marks synced folders read-only, which plain rmtree can't remove on Windows."""
+    shutil.rmtree(out, onexc=_make_writable_and_retry)
+
+
 def build(out: Path, export: bool = True) -> None:
     out = out.resolve()
     if out == ROOT or out in ROOT.parents:
@@ -124,7 +139,7 @@ def build(out: Path, export: bool = True) -> None:
     if out.is_dir() and any(out.iterdir()) and not (out / ".nojekyll").exists():
         raise BuildError(f"refusing to write into {out}: it is not empty and is not a previous site build")
     if export and out.exists():  # a full build starts clean; --no-export keeps earlier exports
-        shutil.rmtree(out)
+        _clear(out)
     out.mkdir(parents=True, exist_ok=True)
     gallery = collect(ROOT / "gallery")
     articles = collect(ROOT / "articles")

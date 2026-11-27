@@ -63,18 +63,18 @@ def test_cli_survives_cp950_console():  # Review Focus 1
 
 def test_cli_set_status_rejects_unknown_value(tmp_path, capsys):  # Review Focus 2
     root = copy_repo_bits(tmp_path)
-    f = root / "plans/階段一課表.md"
+    f = root / "plans/stage1-schedule.md"
     before = f.read_bytes()
-    assert progress.main(["set-status", "1", "完程"], root=root) == 1
+    assert progress.main(["set-status", "1", "Dnoe"], root=root) == 1
     assert "Unknown status" in capsys.readouterr().err and f.read_bytes() == before
 
 
 def test_cli_set_status_writes(tmp_path):
     root = copy_repo_bits(tmp_path)
-    f = root / "plans/階段一課表.md"
+    f = root / "plans/stage1-schedule.md"
     before = f.read_bytes()
-    assert progress.main(["set-status", "1", "進行中"], root=root) == 0
-    assert load_schedule(f)[0].status is Status.IN_PROGRESS
+    assert progress.main(["set-status", "1", "in progress"], root=root) == 0
+    assert load_schedule(f)[0].status is Status.IN_PROGRESS and b"| In progress |" in f.read_bytes()
     after = f.read_bytes()  # Review Focus 3: no CRLF conversion, only one line changed
     assert b"\r\n" not in after
     assert sum(a != b for a, b in zip(before.split(b"\n"), after.split(b"\n"))) == 1
@@ -82,7 +82,7 @@ def test_cli_set_status_writes(tmp_path):
 
 def test_cli_tick_writes_and_rejects_unknown(tmp_path, capsys):
     root = copy_repo_bits(tmp_path)
-    plan = root / "plans/統計與量化分析學習計畫.md"
+    plan = root / "plans/master-plan.md"
     assert progress.main(["tick", "1", "2"], root=root) == 0
     assert b"\r\n" not in plan.read_bytes() and b"- [x]" in plan.read_bytes()
     assert progress.main(["tick", "1", "9"], root=root) == 1

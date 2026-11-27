@@ -3,7 +3,7 @@
 Usage (from the repo root):
     uv run python scripts/progress.py status [--today YYYY-MM-DD]
     uv run python scripts/progress.py readme [--today YYYY-MM-DD]
-    uv run python scripts/progress.py set-status WEEK STATUS     # e.g. set-status 3 完成
+    uv run python scripts/progress.py set-status WEEK STATUS     # e.g. set-status 3 done
     uv run python scripts/progress.py tick STAGE NUMBER          # e.g. tick 1 2
 """
 

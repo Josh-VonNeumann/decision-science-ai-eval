@@ -1,5 +1,5 @@
 """The only tests that read the live plan files. They check validity, not progress, so a typo
-in a 狀態 cell or checkbox fails CI with a clear message while recorded progress never does."""
+in a Status cell or checkbox fails CI with a clear message while recorded progress never does."""
 
 from checkpoints import parse_checkpoints
 from config import plan_file, stage_config

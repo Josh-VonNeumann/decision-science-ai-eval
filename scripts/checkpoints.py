@@ -1,9 +1,11 @@
-"""Parse and tick the checkpoint boxes (`- [ ]`) under each `## 階段X` heading of the master plan."""
+"""Parse and tick the checkpoint boxes (`- [ ]`) under each `## Stage N` heading of the master plan.
+
+The original Chinese headings (`## 階段一` ...) are still recognised."""
 
 import re
 from dataclasses import dataclass
 
-_STAGE = re.compile(r"^## 階段([一二三四五六七八九])")
+_STAGE = re.compile(r"^## (?:Stage (\d+)|階段([一二三四五六七八九]))")
 _BOX = re.compile(r"^(\s*- \[)([ xX])(\] )(.*?)\s*$")
 _NUMERALS = "一二三四五六七八九"
 
@@ -23,7 +25,12 @@ def _scan(lines: list[str]):
     for i, line in enumerate(lines):
         if line.startswith("## "):
             m = _STAGE.match(line)
-            stage = _NUMERALS.index(m.group(1)) + 1 if m else None
+            if not m:
+                stage = None
+            elif m.group(1):
+                stage = int(m.group(1))
+            else:
+                stage = _NUMERALS.index(m.group(2)) + 1
             continue
         if stage is None:
             continue

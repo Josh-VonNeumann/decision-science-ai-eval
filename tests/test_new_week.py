@@ -15,7 +15,7 @@ S1 = stage_config(1)
 def test_week1_renders_and_parses(tmp_path):
     path, created = create_week_notebook(1, root=copy_repo_bits(tmp_path))
     src = path.read_text(encoding="utf-8")
-    assert created and path.name == "w01.py" and "線性代數直觀（上）" in src and "2026-11-30" in src
+    assert created and path.name == "w01.py" and "Linear algebra intuition (I)" in src and "2026-11-30" in src
     ast.parse(src)
     assert "{{" not in src
 

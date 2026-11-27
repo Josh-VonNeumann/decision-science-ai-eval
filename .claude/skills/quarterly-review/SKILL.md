@@ -6,14 +6,14 @@ description: Quarterly review. Compare progress, hours and checkpoints with the 
 
 1. Gather the facts. Report numbers, not impressions.
    - `uv run python scripts/progress.py status`
-   - checkpoint boxes for the current stage in `plans/統計與量化分析學習計畫.md`
+   - checkpoint boxes for the current stage in `plans/master-plan.md`
    - `progress/weekly/*.md` from this quarter: hours per week, and the weeks with missing hours
    - gallery pages and articles published (`draft = false`) this quarter
 2. Compare with the plan:
    - weeks done against the calendar
    - hours against the stage target (Stage 1: 180 h over 26 weeks, about 7 h a week)
    - the plan's rhythm of one public piece a month
-3. Recommend **continue**, **extend** or **adjust**, quoting the plan's 調整原則:
+3. Recommend **continue**, **extend** or **adjust**, quoting the plan's adjustment rules:
    - behind: extend the stage, never compress Stage 1
    - stuck for more than a week: switch to a book or video that explains it differently
    - busy weeks: do the minimum unit

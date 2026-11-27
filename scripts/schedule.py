@@ -1,6 +1,8 @@
-"""Parse a weekly schedule (e.g. plans/階段一課表.md) and update its 狀態 column.
+"""Parse a weekly schedule (e.g. plans/stage1-schedule.md) and update its Status column.
 
 The schedule's markdown tables are the single source of truth for week status.
+Rows start with "N (M/D)"; the original Chinese format "N（M/D）" and Chinese status values
+(未開始, 進行中, 完成, 略過) are still accepted when reading.
 Week start dates come from the first YYYY-MM-DD in the file plus 7 days per week.
 """
 
@@ -21,25 +23,25 @@ class ScheduleError(Exception):
 
 
 class Status(str, Enum):
-    NOT_STARTED = "未開始"
-    IN_PROGRESS = "進行中"
-    DONE = "完成"
-    SKIPPED = "略過"
+    NOT_STARTED = "Not started"
+    IN_PROGRESS = "In progress"
+    DONE = "Done"
+    SKIPPED = "Skipped"
 
     @classmethod
     def parse(cls, raw: str) -> "Status":
-        key = raw.strip().lower()
+        key = " ".join(raw.strip().lower().replace("-", " ").replace("_", " ").split())
         for status, synonyms in _SYNONYMS.items():
             if key in synonyms:
                 return status
-        raise ValueError(f"Unknown status '{raw.strip()}' (use 未開始, 進行中, 完成 or 略過)")
+        raise ValueError(f"Unknown status '{raw.strip()}' (use Not started, In progress, Done or Skipped)")
 
 
 _SYNONYMS = {
-    Status.NOT_STARTED: {"未開始", "not started"},
-    Status.IN_PROGRESS: {"進行中", "in progress"},
-    Status.DONE: {"完成", "done"},
-    Status.SKIPPED: {"略過", "skipped"},
+    Status.NOT_STARTED: {"not started", "未開始"},
+    Status.IN_PROGRESS: {"in progress", "進行中"},
+    Status.DONE: {"done", "完成"},
+    Status.SKIPPED: {"skipped", "略過"},
 }
 
 
@@ -108,7 +110,7 @@ def parse_schedule(text: str) -> list[Week]:
             )
         )
     if not weeks:
-        raise ScheduleError("no week rows found; each row's first cell must look like '1（11/30）' or '1 (11/30)'")
+        raise ScheduleError("no week rows found; each row's first cell must look like '1 (11/30)'")
     return weeks
 
 

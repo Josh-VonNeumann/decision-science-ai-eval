@@ -7,15 +7,15 @@ argument-hint: "[WEEK]"
 
 1. Decide the week.
    - If an argument was given, use it.
-   - Otherwise run `uv run python scripts/progress.py status` and take the current week, the first week that is neither 完成 nor 略過.
+   - Otherwise run `uv run python scripts/progress.py status` and take the current week, the first week that is neither Done nor Skipped.
    - Note the calendar week and how far behind the user is.
-2. Read only that week's row in `plans/階段一課表.md`: topic, reading, simulation exercise, gallery task.
-3. Read the weekly rhythm in `plans/統計與量化分析學習計畫.md` (學習方法與每週節奏):
+2. Read only that week's row in `plans/stage1-schedule.md`: topic, reading, simulation exercise, gallery task.
+3. Read the weekly rhythm in `plans/master-plan.md` (Learning method and weekly rhythm):
    - Mon–Thu: textbook, plus a simulation per concept
    - Fri: a paper or video (Stage 1 may use video)
    - Weekend: side project
 4. Run `uv run python scripts/new_week.py WEEK`. It prints `Created …` or `Exists …` and never overwrites.
-5. If the week's status is 未開始, run `uv run python scripts/progress.py set-status WEEK 進行中`.
+5. If the week's status is Not started, run `uv run python scripts/progress.py set-status WEEK "In progress"`.
 6. Output a table with one row per day (Mon–Sun) and columns Slot | What | Output. Split the reading and exercises across Mon–Thu, sensibly by the topic's sub-parts.
 7. Below the table, write at most three lines:
    - the notebook path and `uv run marimo edit <path>`

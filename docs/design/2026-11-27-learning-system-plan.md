@@ -1,5 +1,12 @@
 # Decision Science × AI Evaluation Learning System — Implementation Plan
 
+> **Historical record.** This is the plan as it was executed on 2026-11-27. Afterwards the plans were translated to English:
+> - `plans/統計與量化分析學習計畫.md` became `plans/master-plan.md`.
+> - `plans/階段一課表.md` became `plans/stage1-schedule.md`.
+> - Status values changed from 未開始 / 進行中 / 完成 / 略過 to Not started / In progress / Done / Skipped. The scripts still accept the old values.
+>
+> The Chinese file names and values below refer to that original version.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Turn this OneDrive folder into a public GitHub repo that stores study materials, tracks progress against the 26-week Stage 1 schedule, scaffolds weekly marimo practice notebooks, and auto-publishes a "Statistical Intuition Gallery" site to GitHub Pages.

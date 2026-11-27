@@ -1,173 +1,198 @@
-# 決策科學 × AI 評估學習系統：設計文件
+# Decision Science × AI Evaluation Learning System: Design
 
-日期：2026-11-27
-狀態：待使用者核准
+Date: 2026-11-27
+Status: approved by the learner on 2026-11-27
 
-標記說明：**（已決定）** 是使用者在討論中決定的；**（設計判斷）** 是設計時代為決定、可以推翻的。
+> **Translation note.** This document was written and approved in Traditional Chinese and translated to English the same day. Later that day the learner decided to move the *whole* repo, including the two plans, to English. File names and status values below therefore follow the English versions (`plans/master-plan.md`, `plans/stage1-schedule.md`, `Not started / In progress / Done / Skipped`). Where a decision was later superseded, it is marked **(updated)**.
 
-## 1. 目的與理由
+Labels: **(decided)** means the learner decided it in the discussion; **(design call)** means it was decided while designing and can be overturned.
 
-把這個資料夾變成《統計與量化分析學習計畫》（兩年、四階段）的工作基地，同時做到四件事：
+## 1. Purpose and rationale
 
-1. 存放學習資料：教材、論文、筆記
-2. 記錄進度：26 週課表、各階段檢核點、投入時數
-3. 每週配套實作：「每讀完一個概念，寫一段模擬驗證它」
-4. 在 GitHub 上公開展示：統計直覺圖鑑、每月一篇文章
+Turn this folder into the working base for the two-year, four-stage *Statistics and Quantitative Analysis Learning Plan*. It has to do four things:
 
-為什麼要這樣做：計畫的兩個設計原則。「作品累積」要求每個階段都做一個公開的 side project，同時當作品集和創業題目的來源。「直觀優先」要求每個重要結果都用模擬親眼看過。所以系統最重要的是讓「練習」變成「作品」的路徑最短。
+1. Store study materials: textbooks, papers, notes
+2. Track progress: the 26-week schedule, each stage's checkpoints, hours spent
+3. Support weekly practice: "after each concept, write a simulation that checks it"
+4. Showcase publicly on GitHub: the Statistical Intuition Gallery and one article a month
 
-時程：第 1 週從 2026-11-30（週一）開始，系統必須在那之前可以用。
+Why: two of the plan's design principles.
 
-## 2. 目標、非目標、反目標
+- "Accumulate work" asks for one public side project per stage, serving as both portfolio and a source of startup ideas.
+- "Intuition first" asks that every important result be seen with one's own eyes in a simulation.
 
-**目標**
+So the most important property of the system is the shortest possible path from practice to published work.
 
-- 每週開工時，一個指令就知道這週要做什麼，並拿到一份已經建好架構的練習本。
-- 一份練習整理好之後，一個指令就能變成圖鑑頁面；push 到 GitHub 後自動上線。
-- 進度一眼就看得到：README 和網站首頁都顯示目前週次、完成週數、累計時數（對照 180 小時的估計）、檢核點狀態。
-- 階段二到四可以沿用同一套系統，不需要重建。
+Timeline: week 1 starts on 2026-11-30 (Monday); the system must be usable before then.
 
-**非目標**
+## 2. Goals, non-goals, anti-goals
 
-- 不和 `learning-system` 整合。兩者獨立，只參考它的架構與風格。**（已決定）**
-- 不把每週練習本發佈到網站，只在 repo 裡看得到。**（設計判斷）**
-- 不連接 Personal-Website。
-- 不先寫階段二以後的週課表，只預留位置。
-- 不做每天打卡式的時數紀錄；每週回顧時記一個大約的時數。**（設計判斷）**
+**Goals**
 
-**反目標**（技術上可行也算失敗）
+- When a week starts, one command shows what to do this week and creates a practice notebook with its structure already in place.
+- Once a practice simulation is polished, one command turns it into a gallery page, which goes live automatically after a push to GitHub.
+- Progress is visible at a glance: the README and the site's home page show the current week, weeks done, cumulative hours (against the 180-hour estimate) and checkpoint status.
+- Stages 2–4 can reuse the same system without rebuilding it.
 
-- Claude 替使用者設計模擬。計畫的第 5 條做法是「用 AI 當助教：請 AI 解釋推導、出練習題、檢查程式，但模擬的設計要自己想」。CLAUDE.md 和所有指令都必須守住這條。
-- 每週維護系統的時間超過 10 分鐘，排擠學習時間。
-- 有版權的書檔或 PDF 出現在公開 repo。
-- 個人資料（學校信箱、私人筆記）出現在公開 repo。
+**Non-goals**
 
-## 3. 限制
+- No integration with `learning-system`. The two are independent; this one only borrows its structure and style. **(decided)**
+- Weekly practice notebooks are not published on the site; they are visible only in the repo. **(design call)**
+- No connection to the Personal-Website repo.
+- No week-by-week schedules for Stage 2 onward yet; only room for them.
+- No daily clock-in time tracking; record an approximate number of hours in each weekly review. **(design call)**
 
-- 資料夾在 OneDrive 裡，路徑含中文與空白。git 在 OneDrive 裡可以正常運作（`learning-system` 就是這樣），但 Python 虛擬環境有上萬個小檔案，不能放進 OneDrive 的同步範圍。
-- 環境：Windows 11；已有 Python 3.12、uv 0.12、git、gh（已登入 Josh-VonNeumann）、node。
-- repo 是公開的：所有進 git 的檔案（包括 CLAUDE.md）任何人都看得到。
-- 圖鑑頁面在瀏覽器中用 Pyodide 執行。可以用 NumPy、SciPy、pandas、matplotlib、Altair，不能用 PyMC。
-- 語言：網站、圖鑑、文章、README 都用英文；之後的筆記也用英文。**（已決定）** 既有的兩份中文計畫檔維持原樣。
-- 每週 7 小時的節奏不能被系統維護吃掉。
+**Anti-goals** (failure even if technically working)
 
-## 4. 方案比較
+- Claude designing the simulations for the learner. Practice 5 of the plan says: "Use AI as a teaching assistant: ask AI to explain derivations, set exercises and check code, but design the simulations myself." CLAUDE.md and every command must hold to this.
+- Weekly system upkeep taking more than 10 minutes and crowding out study time.
+- Copyrighted books or PDFs appearing in the public repo.
+- Personal data (school email, private notes) appearing in the public repo.
 
-| 方案 | 做法 | 取捨 |
+## 3. Constraints
+
+- The folder lives in OneDrive, and its path contains non-ASCII characters and spaces. git works fine inside OneDrive (`learning-system` already does this), but a Python virtual environment has tens of thousands of small files and must not be inside OneDrive's sync scope.
+- Environment: Windows 11, with Python 3.12, uv 0.12, git, gh (logged in as Josh-VonNeumann) and node already installed.
+- The repo is public: every file in git, including CLAUDE.md, can be read by anyone.
+- Gallery pages run in the browser via Pyodide. NumPy, SciPy, pandas, matplotlib and Altair work; PyMC does not.
+- Language: the site, gallery, articles and README are in English, and future notes will be in English too. **(decided)** **(updated:** the plans were also translated; originally the two Chinese plan files were to stay as they were.)
+- The 7-hours-a-week rhythm must not be eaten by system upkeep.
+
+## 4. Approaches
+
+| Approach | How | Trade-offs |
 | --- | --- | --- |
-| **一：marimo 加 GitHub Pages（已選定）** | 練習本和圖鑑都用 marimo（純 `.py` 檔）；圖鑑匯出成在瀏覽器內執行的網頁，由 GitHub Actions 自動發佈 | 練習和作品是同一種檔案，git 上看得出改了什麼，免費也不需要伺服器；代價是首次載入約 10 秒，PyMC 不能在瀏覽器裡跑 |
-| 二：Jupyter 加 Quarto | Jupyter 寫練習，Quarto 做網站 | 文章排版最好；但 `.ipynb` 的差異很難讀，互動功能要另外學 Observable JS 或 Shinylive |
-| 三：Streamlit | 做成多頁 app，放在 Community Cloud | 能跑 PyMC；但需要伺服器、沒人用時會休眠，練習和作品變成兩套東西 |
+| **1: marimo + GitHub Pages (chosen)** | Practice notebooks and gallery pages are both marimo files (plain `.py`); gallery pages are exported to pages that run in the browser and published automatically by GitHub Actions | Practice and published work are the same kind of file; git shows clear diffs; free, no server. Costs: about 10 seconds to load the first time, and PyMC can't run in the browser |
+| 2: Jupyter + Quarto | Practice in Jupyter, build the site with Quarto | Best article typography; but `.ipynb` diffs are hard to read, and interactivity means learning Observable JS or Shinylive |
+| 3: Streamlit | One multipage app on Community Cloud | Can run PyMC; but needs a server that sleeps when idle, and practice and published work become two separate things |
 
-選擇方案一的理由：「練習整理好就能上架」最符合「作品累積」原則。
+Why approach 1: "polish a practice simulation and it can go straight on the shelf" fits the "accumulate work" principle best.
 
-**已決定的事項**
+**Decided**
 
-- 整個資料夾放在一個公開 repo（方案 A）；書檔和私人筆記放在不進 git 的資料夾。
-- 和 `learning-system` 獨立，參考它的架構與風格：CLAUDE.md、`.claude/skills/` 指令、資料夾地圖表、繁體中文、短而先講結論。
-- 工具：marimo 加 GitHub Pages。
-- 語言：所有公開產出和之後的筆記都用英文。
+- The whole folder lives in one public repo (option A). Books and private notes go in folders that git ignores.
+- Independent of `learning-system`, borrowing its structure and style: CLAUDE.md, `.claude/skills/` commands, a folder-map table, short replies that lead with the conclusion.
+- Tool: marimo + GitHub Pages.
+- Language: all public output and future notes in English. **(updated:** everything, including the plans.)
 
-## 5. 設計
+## 5. Design
 
-### 5.1 資料夾結構
+### 5.1 Folder structure
 
 ```
-Decision Science and AI Evaluation/      ← repo 根目錄
-├── README.md                  公開門面：這是什麼、進度摘要、網站連結、怎麼使用
-├── CLAUDE.md                  Claude 的角色與規則（公開，不放個人資料）
-├── LICENSE                    程式碼 MIT
-├── LICENSE-CONTENT            文章與筆記 CC BY 4.0
-├── pyproject.toml、uv.lock    環境（由 uv 管理）
+Decision Science and AI Evaluation/      ← repo root
+├── README.md                  Public front page: what this is, progress summary, site link, how to use it
+├── CLAUDE.md                  Claude's role and rules (public; no personal data)
+├── LICENSE                    Code: MIT
+├── LICENSE-CONTENT            Writing and notes: CC BY 4.0
+├── pyproject.toml, uv.lock    Environment (managed by uv)
 ├── plans/
-│   ├── 統計與量化分析學習計畫.md   ← 從根目錄搬入；檢核點勾選框是檢核點狀態的唯一來源
-│   └── 階段一課表.md              ← 從根目錄搬入；「狀態」欄是週進度的唯一來源
+│   ├── master-plan.md         Master plan; its checkpoint boxes are the single source of truth for checkpoints
+│   └── stage1-schedule.md     Stage 1 schedule; its Status column is the single source of truth for week progress
 ├── notebooks/
-│   ├── _template.py           每週練習本的範本
-│   └── stage1/w01.py …        每週一份 marimo 練習本
-├── gallery/                   統計直覺圖鑑：每頁一個 marimo app，發佈到網站
-├── articles/                  每月文章：marimo 筆記本，發佈到網站
+│   ├── _template.py           Template for weekly practice notebooks
+│   └── stage1/w01.py …        One marimo practice notebook per week
+├── gallery/                   Statistical Intuition Gallery: one marimo app per page, published to the site
+├── articles/                  Monthly articles: marimo notebooks, published to the site
 ├── papers/
-│   └── _template.md           論文與影片筆記範本（三遍讀法）
+│   └── _template.md           Template for paper and video notes (three-pass reading)
 ├── progress/
-│   ├── weekly/2026-W49.md …   每週回顧（front matter 記時數）
-│   ├── checkpoints/           檢核點作答紀錄
-│   └── quarterly/             每季檢討
-├── site/                      網站首頁的範本與 CSS
+│   ├── weekly/2026-W49.md …   Weekly reviews (front matter records hours)
+│   ├── checkpoints/           Checkpoint attempts
+│   └── quarterly/             Quarterly reviews
+├── site/                      The site's home-page template and CSS
 ├── scripts/
-│   ├── progress.py            計算進度、更新 README 進度區塊、輸出 progress.json
-│   ├── new_week.py            依課表產生本週練習本
-│   └── build_site.py          匯出圖鑑與文章、產生首頁到 _site/
-├── tests/                     scripts 的測試
-├── .claude/skills/            Claude Code 指令（見 5.6）
+│   ├── progress.py            Compute progress, update the README progress block
+│   ├── new_week.py            Create this week's notebook from the schedule
+│   └── build_site.py          Export gallery pages and articles, build the home page into _site/
+├── tests/                     Tests for the scripts
+├── .claude/skills/            Claude Code commands (see 5.6)
 ├── .github/workflows/pages.yml
-├── materials/                 書檔、PDF、投影片：不進 git；只有 README.md 進 git，列出各教材的取得方式
-├── private/                   私人筆記：不進 git
-└── docs/design/               本文件
+├── materials/                 Books, PDFs, slides: ignored by git, except README.md, which lists where to get each item
+├── private/                   Private notes: ignored by git
+└── docs/design/               This document
 ```
 
-**檔名規則（設計判斷）**：新檔案一律用英文檔名；gallery 和 articles 用英文 slug（例如 `gallery/clt.py`）；練習本用 `wNN.py`，標題寫在檔案裡。兩份既有的中文計畫檔保留原檔名。
+**File naming (design call):**
+- All new files have English names.
+- Gallery pages and articles use English slugs (e.g. `gallery/clt.py`), so URLs don't contain percent-encoded characters.
+- Practice notebooks are named `wNN.py`, with the title inside the file.
+- **(updated:** the plans were renamed to `master-plan.md` and `stage1-schedule.md`.)
 
-**語言（設計判斷）**：所有新寫進 repo 的檔案都用英文，包括 README、CLAUDE.md、`.claude/skills/`、範本、每週回顧。Claude 在對話中用使用者使用的語言回覆，目前是繁體中文。
+**Language (design call):** every new file written into the repo is in English, including the README, CLAUDE.md, `.claude/skills/`, templates and weekly reviews. In conversation, Claude replies in the language the learner uses.
 
-### 5.2 進度紀錄
+### 5.2 Progress tracking
 
-三種資訊各有一個唯一來源，互不重複：
+Three kinds of information each have one single source of truth, with no duplication:
 
-| 資訊 | 唯一來源 | 誰改 |
+| Information | Single source of truth | Who changes it |
 | --- | --- | --- |
-| 週狀態：未開始、進行中、完成、略過 | `plans/階段一課表.md` 的「狀態」欄 | `/week` 開工時改為「進行中」；`/weekly-review` 結束時改為「完成」；使用者也可以手動改 |
-| 檢核點是否通過 | 總計畫各階段檢核點的 `- [ ]` 勾選框 | `/checkpoint` 確認通過後打勾；作答紀錄存在 `progress/checkpoints/` |
-| 每週時數與反思 | `progress/weekly/YYYY-Www.md` 的 front matter（`week`、`hours`）和內文 | `/weekly-review` 起草，使用者修改 |
+| Week status: Not started, In progress, Done, Skipped | The Status column of `plans/stage1-schedule.md` | `/week` sets "In progress" when a week starts; `/weekly-review` sets "Done" when it ends; the learner can also edit it by hand |
+| Whether a checkpoint has passed | The `- [ ]` boxes under each stage's checkpoints in the master plan | `/checkpoint` ticks the box after a confirmed pass; attempts are recorded in `progress/checkpoints/` |
+| Weekly hours and reflections | Front matter (`week`, `hours`) and body of `progress/weekly/YYYY-Www.md` | Drafted by `/weekly-review`, edited by the learner |
 
-狀態值沿用課表裡的中文（未開始、進行中、完成、略過）；腳本也接受對應的英文（Not started、In progress、Done、Skipped），以便日後把課表改寫成英文。
+**(updated:** status values were originally the Chinese 未開始, 進行中, 完成, 略過; the scripts still accept these, and also accept the English values in any case.)
 
-狀態的意義：沒做完的週保持「進行中」，下週接著做；「略過」用在刻意不做的週（例如緩衝週沒有進度要補，就拿來休息），進度計算時視同完成。
+What the statuses mean:
+- A week that isn't finished stays "In progress" and is continued the next week.
+- "Skipped" is for a week deliberately not done, e.g. a buffer week used for rest when there is nothing to catch up on. It counts as finished in progress calculations.
 
-`scripts/progress.py` 有三個子命令：
+`scripts/progress.py` has three subcommands:
 
-- `status`：印出目前進度週（第一個不是「完成」或「略過」的週）、照日曆應該在第幾週、落後幾週、完成週數／26、累計時數／180、檢核點通過數／4。
-- `readme`：把上面的摘要寫進 README.md 裡 `<!-- progress:start -->` 和 `<!-- progress:end -->` 之間。
-- `json`：輸出 `progress.json`，給網站首頁使用。
+- `status` prints:
+  - the current progress week (the first week that is not "Done" or "Skipped")
+  - which week the calendar says it should be, and how many weeks behind
+  - weeks done out of 26
+  - cumulative hours out of 180
+  - checkpoints passed out of 4
+- `readme` writes the summary above into README.md between `<!-- progress:start -->` and `<!-- progress:end -->`.
+- `json` outputs `progress.json` for the site's home page.
 
-「目前進度週」以第一個沒完成的週為準，而不是看日曆，這呼應計畫的「晚開始就整體順延」；同時也顯示日曆週，讓落後多少一目了然。落後超過兩週時，`/week` 會引用計畫的調整原則：延長該階段，不壓縮階段一。
+The "current progress week" is the first unfinished week, not the calendar week. This matches the plan's "if I start late, everything shifts back". The calendar week is shown too, so it is obvious how far behind things are. When more than two weeks behind, `/week` quotes the plan's adjustment rule: extend the stage, never compress Stage 1.
 
-只有「狀態」欄和檢核點勾選框會被指令自動修改。plans 裡的其他內容，Claude 只能提議，使用者同意後才改（沿用 `learning-system` 的規則）。
+Commands change only the Status column and the checkpoint boxes automatically. For anything else in the plans, Claude may only make a proposal, and changes it only once the learner agrees (the same rule as in `learning-system`).
 
-**實作注意**：
+**Implementation notes:**
 
-- 課表是 markdown 表格，解析時要能處理儲存格裡跳脫的 `\|`（第 4 週有 `E[Y\|X]`）。
-- 三個區段的欄名略有不同（「閱讀與影片」和「閱讀」），要用欄位位置或同時接受兩種欄名。
-- ISO 週次：2026-11-30 是 2026-W49。
-- 腳本接受課表檔案路徑作為參數，以後的 `階段二課表.md` 只要沿用同樣的表格格式就能直接使用。
+- The schedule is a markdown table. Parsing must handle an escaped `\|` inside a cell (week 4 contains `E[Y\|X]`).
+- The three sections use slightly different column headers ("Reading and videos" vs "Reading"), so parse columns by position or accept both headers.
+- ISO week: 2026-11-30 is 2026-W49.
+- The scripts take the schedule file path as a parameter. A future Stage 2 schedule works as long as it uses the same table format.
 
-### 5.3 每週練習本
+### 5.3 Weekly practice notebooks
 
-`scripts/new_week.py <週次>` 讀課表中該週的主題、閱讀、模擬練習、side project 欄位，從 `notebooks/_template.py` 產生 `notebooks/stage1/wNN.py`。檔案已存在時不覆蓋。
+`scripts/new_week.py <week>` reads that week's topic, reading, simulation exercise and side-project columns from the schedule, and creates `notebooks/stage1/wNN.py` from `notebooks/_template.py`. It never overwrites an existing file.
 
-範本用英文，結構對應計畫的「每週一個 notebook：模擬程式、一張圖、三句話的解釋」和「一個概念一張圖」：
+The template is in English. Its structure follows the plan's "one notebook a week: simulation code, one figure, a three-sentence explanation" and "one concept, one figure":
 
-1. **This week**：主題、教材、課表上的模擬練習。這些內容自動從中文課表原文帶入，由使用者自己改寫成英文。
-2. **Concept 1…n**：每個概念一節，依序是 "What I expect to see"、模擬（空白的程式格）、"What I actually saw"
-3. **One figure**：最能代表本週的一張圖
-4. **30-second explanation**：三句話
-5. **Still unclear**：還說不清楚的地方
-6. **Gallery candidate**：哪段模擬值得做成圖鑑頁面
+1. **This week:** topic, materials and the schedule's simulation exercise (filled in automatically from the schedule)
+2. **Concept 1…n:** one section per concept, in the order "What I expect to see", simulation (an empty code cell), "What I actually saw"
+3. **One figure:** the figure that best sums up the week
+4. **30-second explanation:** three sentences
+5. **Still unclear**
+6. **Gallery candidate:** which simulation deserves a gallery page
 
-範本只放標題和提示，不放任何模擬程式碼。
+The template has headings and prompts only, with no simulation code.
 
-### 5.4 圖鑑與文章
+### 5.4 Gallery and articles
 
-- 每個圖鑑頁面是 `gallery/` 裡的一個 marimo app。檔案開頭有一段 metadata 註解（標題、一句話說明、對應週次、標籤、是否為草稿），`build_site.py` 讀它來產生首頁卡片。格式由實作者決定，必須是 marimo 能正常開啟的註解。
-- 圖鑑頁面用 `marimo export html-wasm --mode run` 匯出：在瀏覽器內執行，程式碼預設隱藏、可以展開。
-- 文章用 `marimo export html` 匯出：建置時先執行一次，產生載入很快的靜態頁面。某篇文章需要互動時，在 metadata 標記 `interactive: true`，改用 WASM 匯出。
-- 從練習到作品：`/publish <練習本>` 協助把使用者指定的模擬搬到 gallery 的新檔案，加上互動元件（滑桿、下拉選單）和說明文字的骨架，再在本機用 `marimo run` 預覽。核心模擬邏輯照搬使用者的練習本，不由 Claude 重寫。
-- 第 14 週以後的貝氏頁面：PyMC 留在練習本裡；圖鑑版改用 NumPy 實作（格點近似、自己寫的 Metropolis），或者先算好結果，存成小型資料檔再載入。
+- **Gallery pages.** Each gallery page is a marimo app in `gallery/`.
+  - The file starts with a metadata comment block (title, one-line summary, week, tags, draft flag). `build_site.py` reads it to build the home-page cards.
+  - The implementer chooses the format; it must be a comment that marimo opens without trouble.
+  - Exported with `marimo export html-wasm --mode run`: runs in the browser, with code hidden by default but expandable. **(updated:** marimo's run mode turned out to have no code toggle, so each gallery card on the home page links to the page's source on GitHub instead.)
+- **Articles** are exported with `marimo export html`. The notebook runs once at build time, producing a static page that loads quickly. An article that needs interactivity sets `interactive: true` in its metadata and is exported to WASM instead.
+- **From practice to published work.** `/publish <notebook>` does the following:
+  - moves the simulation the learner chooses into a new file in `gallery/`;
+  - adds interactive controls (sliders, dropdowns) and a skeleton for the explanatory text;
+  - previews the page locally with `marimo run`.
 
-### 5.5 網站
+  The core simulation logic is copied from the learner's notebook as-is; Claude does not rewrite it.
+- **Bayesian pages from week 14.** PyMC stays in the practice notebooks. The gallery version uses a NumPy implementation (grid approximation, a hand-written Metropolis), or loads results computed in advance and saved as a small data file.
 
-- 網址：`https://josh-vonneumann.github.io/decision-science-ai-eval/`
-- 首頁是 `build_site.py` 產生的靜態 HTML，不需要 Pyodide，所以打開就能看：
+### 5.5 Site
+
+- URL: `https://josh-vonneumann.github.io/decision-science-ai-eval/`
+- The home page is static HTML generated by `build_site.py`. It doesn't need Pyodide, so it opens instantly:
 
 ```
 ┌──────────────────────────────────────────────────────┐
@@ -191,54 +216,62 @@ Decision Science and AI Evaluation/      ← repo 根目錄
 └──────────────────────────────────────────────────────┘
 ```
 
-- 網站語言：英文。**（已決定）**
-- 樣式：一個 CSS 檔、系統字型、支援深淺色模式；不使用前端框架。**（設計判斷）**
-- 還沒有圖鑑頁面或文章時，該區塊顯示 "Coming soon"，不留空。
-- 發佈：push 到 main 時，GitHub Actions 用 uv 安裝環境、執行 `build_site.py`、部署到 Pages。只有 gallery/、articles/、site/、scripts/、plans/、progress/ 有變動時才建置。
-- 本機預覽：`uv run python scripts/build_site.py`，再用 `uv run python -m http.server -d _site` 開啟。
-- 驗證流水線：實作者放一個極簡的示範頁，metadata 標為草稿。它會被建置和部署，但不列在首頁，用來確認 WASM 匯出和部署都正常。使用者的第一個正式頁面上線後就刪掉。
+- **Site language:** English. **(decided)**
+- **Styling:** one CSS file, system fonts, light and dark mode, no front-end framework. **(design call)**
+- **Empty sections:** when there are no gallery pages or articles yet, that section shows "Coming soon" rather than staying blank.
+- **Publishing:** on a push to main, GitHub Actions installs the environment with uv, runs `build_site.py` and deploys to Pages. It builds only when gallery/, articles/, site/, scripts/, plans/ or progress/ change.
+- **Local preview:** run `uv run python scripts/build_site.py`, then open it with `uv run python -m http.server -d _site`.
+- **Pipeline check:** the implementer adds a minimal demo page marked as a draft in its metadata. It is built and deployed but not listed on the home page, to prove that the WASM export and deployment both work. It is deleted once the learner's first real page is live.
 
-### 5.6 Claude Code 指令
+### 5.6 Claude Code commands
 
-仿照 `learning-system`：每個指令是 `.claude/skills/<名稱>/SKILL.md`，檔案用英文寫，回覆短而先講結論。
+Modelled on `learning-system`: each command is `.claude/skills/<name>/SKILL.md`, written in English. Replies are short and lead with the conclusion.
 
-| 指令 | 什麼時候用 | 做什麼 |
+| Command | When | What it does |
 | --- | --- | --- |
-| `/week [週次]` | 週一開工 | 顯示目前進度週和日曆週；依計畫的每週節奏列出週一到週日要做什麼（週一至週四讀教材加模擬，週五看影片或讀論文，週末做 side project）；沒有練習本就用 `new_week.py` 建立；把該週狀態改為「進行中」 |
-| `/weekly-review` | 週日 | 讀本週練習本和 git 紀錄，起草 `progress/weekly/YYYY-Www.md`，內容是做了什麼、時數（問使用者）、還說不清楚的地方、下週調整；更新課表狀態；執行 `progress.py readme` |
-| `/checkpoint <編號>` | 檢核點所在週（第 9、10、13、23、26 週） | 依總計畫的檢核點出題（例如「不看書，用模擬算出 A/B 測試的檢定力與樣本數」），使用者作答後評估，通過才打勾；作答紀錄存在 `progress/checkpoints/` |
-| `/publish <練習本>` | 週末做 side project 時 | 見 5.4 |
-| `/quarterly-review` | 每季 | 對照檢核點和進度，依計畫的調整原則提出繼續、延長或調整的建議，存在 `progress/quarterly/` |
+| `/week [week]` | Monday, starting the week | Shows the current progress week and the calendar week. Lists what to do Monday to Sunday following the plan's weekly rhythm (Mon–Thu textbook plus simulation, Fri video or paper, weekend side project). Creates the notebook with `new_week.py` if missing, and sets the week to "In progress" |
+| `/weekly-review` | Sunday | Reads the week's notebook and git log and drafts `progress/weekly/YYYY-Www.md`: what was done, hours (asks the learner), what's still unclear, next week's adjustments. Updates the schedule status and runs `progress.py readme` |
+| `/checkpoint <number>` | In checkpoint weeks (weeks 9, 10, 13, 23, 26) | Sets a task from the master plan's checkpoint, e.g. "without the book, compute the power and sample size of an A/B test by simulation". Evaluates the learner's answer and ticks the box only on a pass. Attempts are recorded in `progress/checkpoints/` |
+| `/publish <notebook>` | Weekend side-project time | See 5.4 |
+| `/quarterly-review` | Each quarter | Compares checkpoints and progress, and recommends continue, extend or adjust following the plan's adjustment rules. Saved in `progress/quarterly/` |
 
-所有指令都遵守 CLAUDE.md 的助教規則。commit 和 push 會公開內容，所以指令完成後只顯示變更並詢問，使用者說好才 commit 和 push。
+Every command follows the tutor rule in CLAUDE.md. Because a commit and push publish content, a command finishes by showing the changes and asking; it commits and pushes only after the learner says yes.
 
 ### 5.7 CLAUDE.md
 
-仿照 `learning-system` 的結構，但不放任何個人背景，因為 repo 是公開的：
+Modelled on the structure of `learning-system`'s CLAUDE.md, but without any personal background, because the repo is public. It covers:
 
-- **角色**：統計助教兼系統管理者。
-- **助教規則**（照計畫第 5 條）：可以解釋推導、出練習題、檢查程式、指出模擬設計的漏洞；不替使用者設計或寫出練習本裡的模擬。使用者要看答案時，先給提示；再問一次才給。
-- **語言與回覆風格**：CLAUDE.md 本身用英文寫。寫進 repo 的檔案一律用英文；對話中用使用者使用的語言回覆。回覆要短、具體、先講結論。
-- **其他內容**：資料夾地圖（誰改什麼）、進度的唯一來源、指令清單、目前階段與週次。
-- **公開 repo 提醒**：不寫入個人資料；書檔只放在 materials/。
+- **Role:** statistics tutor and maintainer of the system.
+- **Tutor rule** (from practice 5 of the plan):
+  - Claude may explain derivations, set exercises, review code and point out holes in a simulation's design.
+  - Claude does not design or write the simulations in the practice notebooks. **(updated:** this was widened to `gallery/` and `articles/` too.)
+  - When the learner asks for an answer, give a hint first, and the answer only if asked again.
+- **Language and replies:** CLAUDE.md itself is in English, and files written into the repo are in English. In conversation, reply in the language the learner uses. Keep replies short and concrete, and lead with the conclusion.
+- **Other content:** folder map (who changes what), the single sources of truth for progress, the command list, and the current stage and week.
+- **Public-repo reminder:** never write personal data; books go only in materials/.
 
-### 5.8 環境
+### 5.8 Environment
 
-- 用 uv 管理。`pyproject.toml` 指定 Python 3.12，依賴 marimo、numpy、scipy、pandas、matplotlib、altair；開發用依賴放 pytest。PyMC 和 ArviZ 放在選用群組 `bayes`，第 14 週前再安裝。
-- 虛擬環境放在 OneDrive 外面的 `%LOCALAPPDATA%\venvs\decision-science-ai-eval`，用 junction 連到專案的 `.venv`。**（設計判斷）** 實作時要確認 OneDrive 沒有同步 junction 裡的內容；如果會同步，就改用 `UV_PROJECT_ENVIRONMENT` 環境變數，並把設定方法寫進 README。
-- `.gitignore`：`.venv/`、`_site/`、`__pycache__/`、`__marimo__/`、`materials/*`（保留 `!materials/README.md`）、`private/`、`.claude/settings.local.json`、Office 暫存檔。
+- Managed by uv. `pyproject.toml` pins Python 3.12 and depends on marimo, numpy, scipy, pandas, matplotlib and altair, with pytest as a dev dependency. PyMC and ArviZ go in an optional `bayes` group, installed before week 14.
+- The virtual environment lives outside OneDrive, in `%LOCALAPPDATA%\venvs\decision-science-ai-eval`, linked into the project's `.venv` with a junction. **(design call)** During implementation, confirm that OneDrive does not sync the junction's contents. If it does, switch to the `UV_PROJECT_ENVIRONMENT` environment variable and document how in the README.
+- `.gitignore` covers:
+  - `.venv/`, `_site/`, `__pycache__/`, `__marimo__/`
+  - `materials/*`, while keeping `!materials/README.md`
+  - `private/`
+  - `.claude/settings.local.json`
+  - Office temp files
 
-### 5.9 Git 與 GitHub
+### 5.9 Git and GitHub
 
-- 在這個資料夾執行 `git init`，分支用 main。
-- 這個 repo 的 commit 信箱用 GitHub 提供的 noreply 地址（`141123041+Josh-VonNeumann@users.noreply.github.com`），只用 `git config --local` 設在這個 repo，全域設定不動。這是為了避免公開 repo 的 commit 暴露學校信箱。**（設計判斷）**
-- 建立公開 repo `Josh-VonNeumann/decision-science-ai-eval`，並啟用 GitHub Pages（來源設為 GitHub Actions）。**（設計判斷：repo 名稱）**
-- 第一次 commit 前檢查：沒有 PDF，也沒有 materials/ 或 private/ 裡的內容。
+- Run `git init` in this folder, on branch main.
+- This repo's commits use GitHub's noreply address (`141123041+Josh-VonNeumann@users.noreply.github.com`), set only for this repo with `git config --local`; the global setting is untouched. This keeps the school email out of a public repo's commits. **(design call)**
+- Create the public repo `Josh-VonNeumann/decision-science-ai-eval` and enable GitHub Pages (source: GitHub Actions). **(design call: repo name)**
+- Before the first commit, check that there are no PDFs and nothing from materials/ or private/.
 
-## 6. 留給實作者決定
+## 6. Left to the implementer
 
-- 網站 CSS 的細節與配色。
-- `progress.py` 輸出格式的細節。
-- 圖鑑 metadata 註解的格式。
-- 測試：`progress.py` 的表格解析和 `new_week.py` 要有 pytest 測試；網站建置在 CI 跑過就算驗證。
-- 要不要加 `.claude/settings.json` 預先允許常用的唯讀指令。
+- The details of the site's CSS and colours.
+- The details of `progress.py`'s output format.
+- The format of the gallery metadata comment.
+- Testing: `progress.py`'s table parsing and `new_week.py` get pytest tests; the site build counts as verified when it passes in CI.
+- Whether to add a `.claude/settings.json` that pre-approves common read-only commands.

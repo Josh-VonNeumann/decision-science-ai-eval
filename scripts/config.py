@@ -21,7 +21,7 @@ def stage_config(stage: int = CURRENT_STAGE, root: Path = ROOT) -> StageConfig:
         return StageConfig(
             number=1,
             name="Stage 1 · Rebuilding statistical inference",
-            schedule=root / "plans" / "階段一課表.md",
+            schedule=root / "plans" / "stage1-schedule.md",
             notebooks=root / "notebooks" / "stage1",
             hours_target=180,
         )
@@ -29,7 +29,7 @@ def stage_config(stage: int = CURRENT_STAGE, root: Path = ROOT) -> StageConfig:
 
 
 def plan_file(root: Path = ROOT) -> Path:
-    return root / "plans" / "統計與量化分析學習計畫.md"
+    return root / "plans" / "master-plan.md"
 
 
 def weekly_dir(root: Path = ROOT) -> Path:

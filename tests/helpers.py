@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures"
 # Frozen copies (nothing started, no boxes ticked). Tests never read the live plan files,
 # so recording progress in plans/ cannot break CI. See tests/fixtures/README.md.
-FIX_SCHEDULE = FIXTURES / "plans" / "階段一課表.md"
-FIX_PLAN = FIXTURES / "plans" / "統計與量化分析學習計畫.md"
+FIX_SCHEDULE = FIXTURES / "plans" / "stage1-schedule.md"
+FIX_PLAN = FIXTURES / "plans" / "master-plan.md"
 
 
 def copy_repo_bits(tmp_path: Path) -> Path:

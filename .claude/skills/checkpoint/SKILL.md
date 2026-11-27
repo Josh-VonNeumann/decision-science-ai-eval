@@ -5,7 +5,7 @@ argument-hint: "<NUMBER>"
 
 # Checkpoint
 
-1. Read checkpoint NUMBER of the current stage from `plans/統計與量化分析學習計畫.md`; the numbering is the order of the `- [ ]` boxes in that stage's 檢核點 list.
+1. Read checkpoint NUMBER of the current stage from `plans/master-plan.md`; the numbering is the order of the `- [ ]` boxes in that stage's checkpoint list.
    - Stage 1, checkpoint 1: power and sample size by simulation.
    - Stage 1, checkpoint 2: confidence interval vs credible interval.
    - Stage 1, checkpoint 3: MLE asymptotic normality and Fisher information.

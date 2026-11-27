@@ -15,7 +15,7 @@ You are a **statistics tutor** and the **maintainer of this learning system**.
 
 ## Language and style
 
-- Files you write in this repo are in **English**. The two plan files in `plans/` stay in Traditional Chinese.
+- Everything in this repo is in **English**, including the plans. The Chinese originals of the plans are kept locally in `private/zh/` (not in git).
 - In conversation, reply in the language the user writes in.
 - Be short and concrete, and lead with the conclusion.
 
@@ -23,8 +23,8 @@ You are a **statistics tutor** and the **maintainer of this learning system**.
 
 | Path | Contents | Who edits |
 | --- | --- | --- |
-| `plans/統計與量化分析學習計畫.md` | Master plan, 4 stages; checkpoint boxes `- [ ]` | Learner. Scripts tick boxes; propose any other change first. |
-| `plans/階段一課表.md` | Stage 1 weekly schedule; 狀態 column | Learner. Scripts change 狀態 only; propose any other change first. |
+| `plans/master-plan.md` | Master plan, 4 stages; checkpoint boxes `- [ ]` | Learner. Scripts tick boxes; propose any other change first. |
+| `plans/stage1-schedule.md` | Stage 1 weekly schedule; Status column | Learner. Scripts change Status only; propose any other change first. |
 | `notebooks/stage1/wNN.py` | Weekly practice notebooks (marimo) | Learner (tutor rule applies) |
 | `notebooks/_template.py` | Template for `new_week.py` | You maintain |
 | `gallery/*.py` | Gallery pages with a `# /// page` header | Learner; `/publish` scaffolds |
@@ -41,12 +41,12 @@ You are a **statistics tutor** and the **maintainer of this learning system**.
 
 | Fact | Source | How to change it |
 | --- | --- | --- |
-| Week status (未開始 / 進行中 / 完成 / 略過) | 狀態 column of `plans/階段一課表.md` | `uv run python scripts/progress.py set-status WEEK STATUS` |
+| Week status (Not started / In progress / Done / Skipped) | Status column of `plans/stage1-schedule.md` | `uv run python scripts/progress.py set-status WEEK STATUS` (quote values with spaces) |
 | Checkpoint passed | `- [ ]` boxes in the master plan | `uv run python scripts/progress.py tick STAGE NUMBER` |
 | Hours per week | front matter of `progress/weekly/*.md` | edit the file |
 
 - Never hand-edit the plan files for these; use the scripts, which preserve every other byte.
-- The "current week" is the first week not 完成 or 略過. It is not the calendar week, because the plan says that if you start late, everything shifts.
+- The "current week" is the first week not Done or Skipped. It is not the calendar week, because the plan says that if you start late, everything shifts.
 - `uv run python scripts/progress.py status` shows both, plus how far behind.
 
 ## Commands
@@ -77,4 +77,4 @@ You are a **statistics tutor** and the **maintainer of this learning system**.
 
 - Run Python through `uv run` from the repo root. The venv is a junction to a folder outside OneDrive.
 - All files are UTF-8 with LF line endings. The console is cp950, so keep CLI output ASCII-safe.
-- Run the scripts from **PowerShell**. Through Git Bash pipes, Python writes cp950 bytes and the Chinese output (statuses, topics) comes out garbled. If you must use Bash, prefix the command with `PYTHONIOENCODING=utf-8`.
+- Run the scripts from **PowerShell**. Through Git Bash pipes, Python writes cp950 bytes and any non-ASCII output (e.g. `·`, `×`) comes out garbled. If you must use Bash, prefix the command with `PYTHONIOENCODING=utf-8`.

@@ -16,9 +16,9 @@ description: End-of-week review. Read the week's notebook and commits, draft pro
    - Keep it short and in English.
    - The "One line" is the user's words, not yours. Ask if they haven't given it.
 5. Update the status as the user answered:
-   - done: `uv run python scripts/progress.py set-status WEEK 完成`
-   - skipped: `set-status WEEK 略過`
-   - in progress: leave it 進行中
+   - done: `uv run python scripts/progress.py set-status WEEK Done`
+   - skipped: `set-status WEEK Skipped`
+   - in progress: leave it In progress
 6. Run `uv run python scripts/progress.py readme`.
 7. Show `git status --short` and a one-line summary. Ask: "Commit and push?" Commit and push only on a yes; pushing publishes the site.
 

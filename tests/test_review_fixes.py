@@ -36,8 +36,8 @@ def _run(repo, *args):
 # Finding 1 (critical): recording progress must not break the suite that CI runs before every deploy.
 def test_suite_survives_recorded_progress(tmp_path):
     repo = _copy_repo(tmp_path)
-    assert _run(repo, "scripts/progress.py", "set-status", "1", "完成").returncode == 0
-    assert _run(repo, "scripts/progress.py", "set-status", "2", "進行中").returncode == 0
+    assert _run(repo, "scripts/progress.py", "set-status", "1", "Done").returncode == 0
+    assert _run(repo, "scripts/progress.py", "set-status", "2", "In progress").returncode == 0
     assert _run(repo, "scripts/progress.py", "tick", "1", "3").returncode == 0
     (repo / "gallery" / "demo.py").unlink()  # the spec says to delete it once a real page is live
     r = _run(repo, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-k", "not test_suite_survives_recorded_progress")
@@ -59,8 +59,8 @@ def test_readme_prints_weekly_warnings(tmp_path, capsys):
 def test_build_site_reports_schedule_typo_cleanly(tmp_path):
     repo = _copy_repo(tmp_path)
     shutil.copytree(ROOT / "tests" / "fixtures" / "plans", repo / "plans", dirs_exist_ok=True)
-    schedule = repo / "plans" / "階段一課表.md"
-    schedule.write_text(schedule.read_text(encoding="utf-8").replace("| 未開始 |", "| 完程 |", 1), encoding="utf-8")
+    schedule = repo / "plans" / "stage1-schedule.md"
+    schedule.write_text(schedule.read_text(encoding="utf-8").replace("| Not started |", "| Not strated |", 1), encoding="utf-8")
     r = _run(repo, "scripts/build_site.py", "--no-export", "--out", str(tmp_path / "_site"))
     assert r.returncode == 1 and "Traceback" not in r.stderr and "week 1" in r.stderr
 
@@ -84,7 +84,7 @@ def test_weekly_with_bom_counts_hours(tmp_path):
 
 
 def test_weekly_not_utf8_warns_with_file_name(tmp_path):
-    (tmp_path / "bad.md").write_bytes("---\nhours: 3\n---\n說明".encode("cp950"))
+    (tmp_path / "bad.md").write_bytes("---\nhours: 3\n---\n\u8aaa\u660e".encode("cp950"))  # non-UTF-8 bytes
     [e] = read_weekly(tmp_path)
     assert e.hours == 0.0 and "bad.md" in e.warnings[0]
 
@@ -97,7 +97,7 @@ def test_page_with_bom_reads(tmp_path):
 
 def test_page_not_utf8_names_file(tmp_path):
     p = tmp_path / "bad.py"
-    p.write_bytes('# /// page\n# title = "說明"\n# summary = "s"\n# ///\n'.encode("cp950"))
+    p.write_bytes('# /// page\n# title = "\u8aaa\u660e"\n# summary = "s"\n# ///\n'.encode("cp950"))  # non-UTF-8 bytes
     with pytest.raises(PageMetaError, match="bad.py"):
         read_page_meta(p)
 

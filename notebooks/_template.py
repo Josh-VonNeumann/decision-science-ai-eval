@@ -24,8 +24,6 @@ def _(mo):
     **Simulation exercise:** {{EXERCISE}}
 
     **Gallery task:** {{SIDE_PROJECT}}
-
-    > Rewrite these lines in English in your own words.
     """)
     return
 

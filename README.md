@@ -20,7 +20,7 @@ _Updated 2026-11-27_
 
 | Path | What it holds |
 | --- | --- |
-| [`plans/`](plans/) | The master plan and the week-by-week Stage 1 schedule (in Traditional Chinese). The schedule's 狀態 column and the plan's checkboxes are the single source of truth for progress. |
+| [`plans/`](plans/) | The master plan and the week-by-week Stage 1 schedule. The schedule's Status column and the plan's checkboxes are the single source of truth for progress. |
 | [`notebooks/`](notebooks/) | One [marimo](https://marimo.io) practice notebook per week: simulations, one figure, a 30-second explanation. |
 | [`gallery/`](gallery/) | Statistical Intuition Gallery: polished interactive pages, published to the site. |
 | [`articles/`](articles/) | Monthly write-ups, published to the site. |
@@ -40,7 +40,7 @@ About seven hours a week:
 | Fri | A paper or a lecture video |
 | Weekend | Turn the week's best simulation into a gallery page |
 
-Stage 1 (weeks 1–26, from 2026-11-30) rebuilds statistical inference through simulation: *All of Statistics* for frequentist inference, then *Statistical Rethinking* for Bayesian modelling. See the [master plan](plans/統計與量化分析學習計畫.md) and the [Stage 1 schedule](plans/階段一課表.md).
+Stage 1 (weeks 1–26, from 2026-11-30) rebuilds statistical inference through simulation: *All of Statistics* for frequentist inference, then *Statistical Rethinking* for Bayesian modelling. See the [master plan](plans/master-plan.md) and the [Stage 1 schedule](plans/stage1-schedule.md).
 
 ## Running it locally
 

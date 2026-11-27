@@ -43,3 +43,26 @@ def test_no_export_keeps_previous_exports(tmp_path):
     (out / ".nojekyll").write_bytes(b"")  # every previous build leaves this marker
     build(out, export=False)
     assert (out / "gallery" / "old.html").exists() and (out / "index.html").exists()
+
+
+def test_gallery_cards_link_to_source_without_nested_links():
+    from html.parser import HTMLParser
+
+    html = render_index([meta("a", week=3)], [], summary_fixture(), repo_url="https://github.com/u/r")
+    assert 'href="https://github.com/u/r/blob/main/gallery/a.py"' in html and ">Source</a>" in html
+
+    class Depth(HTMLParser):
+        depth = deepest = 0
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "a":
+                self.depth += 1
+                self.deepest = max(self.deepest, self.depth)
+
+        def handle_endtag(self, tag):
+            if tag == "a":
+                self.depth -= 1
+
+    parser = Depth()
+    parser.feed(html)
+    assert parser.deepest == 1  # an <a> inside an <a> is invalid HTML

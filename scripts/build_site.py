@@ -59,15 +59,17 @@ def _progress_html(s: Summary) -> str:
     )
 
 
-def _gallery_html(pages: list[PageMeta]) -> str:
+def _gallery_html(pages: list[PageMeta], repo_url: str) -> str:
     if not pages:
         return '<p class="empty">Coming soon</p>'
     items = []
     for p in pages:
         week = f'<span class="meta">Week {p.week}</span>' if p.week is not None else ""
+        source = f"{repo_url}/blob/main/gallery/{quote(p.path.name)}"
         items.append(
-            f'<li class="card"><a href="gallery/{_e(p.slug)}.html">'
-            f"<h3>{_e(p.title)}</h3><p>{_e(p.summary)}</p>{week}</a></li>"
+            f'<li class="card"><a class="card-link" href="gallery/{_e(p.slug)}.html">'
+            f"<h3>{_e(p.title)}</h3><p>{_e(p.summary)}</p></a>"
+            f'<div class="card-foot">{week}<a class="source" href="{_e(source)}">Source</a></div></li>'
         )
     return '<ul class="cards">\n' + "\n".join(items) + "\n</ul>"
 
@@ -91,7 +93,7 @@ def render_index(gallery: list[PageMeta], articles: list[PageMeta], summary: Sum
     template = Template(read_exact(ROOT / "site" / "index.html"))
     return template.substitute(
         progress=_progress_html(summary),
-        gallery=_gallery_html(shown),
+        gallery=_gallery_html(shown, repo_url),
         articles=_articles_html(posts),
         repo_url=_e(repo_url),
         plan_url=_e(f"{repo_url}/blob/main/plans/{quote(plan_file().name)}"),

@@ -1,0 +1,24 @@
+---
+description: End-of-week review. Read the week's notebook and commits, draft progress/weekly/YYYY-Www.md with hours, update the week's status and the README progress block, then offer to commit and push. Use on Sundays or when the user says "weekly review".
+---
+
+# Weekly review
+
+1. Find the week: `uv run python scripts/progress.py status` gives the current week. Get its start date from `plans/階段一課表.md`; week 1 starts 2026-11-30.
+2. Read `notebooks/stage1/wNN.py` and run `git log --since=<week start> --stat`.
+3. Ask the user, in one message:
+   - Roughly how many hours did you spend this week?
+   - What is still unclear? Mention what you noticed: empty concept cells, a missing 30-second explanation, a simulation with an obvious gap.
+   - Is the week done? Or should it stay in progress, or be skipped?
+4. Draft `progress/weekly/<ISO year>-W<ww>.md` from `progress/weekly/_template.md`. Use the ISO week of the week's **start date**; week 1 is `2026-W49.md`.
+   - Fill the front matter: `stage`, `week`, `hours`.
+   - Keep it short and in English.
+   - The "One line" is the user's words, not yours. Ask if they haven't given it.
+5. Update the status as the user answered:
+   - done: `uv run python scripts/progress.py set-status WEEK 完成`
+   - skipped: `set-status WEEK 略過`
+   - in progress: leave it 進行中
+6. Run `uv run python scripts/progress.py readme`.
+7. Show `git status --short` and a one-line summary. Ask: "Commit and push?" Commit and push only on a yes; pushing publishes the site.
+
+Tutor rule: you may point out gaps in the week's simulations, but don't fix them.

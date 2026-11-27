@@ -21,7 +21,7 @@ from textio import read_exact, write_exact
 from weekly import WeeklyEntry, read_weekly
 
 _FINISHED = (Status.DONE, Status.SKIPPED)
-_README_BLOCK = re.compile(r"(<!-- progress:start -->\n).*?(\n<!-- progress:end -->)", re.DOTALL)
+_README_BLOCK = re.compile(r"(<!-- progress:start -->\n)(?:.*?\n)?(<!-- progress:end -->)", re.DOTALL)
 
 
 @dataclass(frozen=True)
@@ -128,7 +128,7 @@ def render_status(s: Summary) -> str:
 def update_readme(readme: str, block: str) -> str:
     if not _README_BLOCK.search(readme):
         raise ValueError("README is missing progress markers")
-    return _README_BLOCK.sub(lambda m: m.group(1) + block + m.group(2), readme, count=1)
+    return _README_BLOCK.sub(lambda m: m.group(1) + block + "\n" + m.group(2), readme, count=1)
 
 
 def _parser() -> argparse.ArgumentParser:

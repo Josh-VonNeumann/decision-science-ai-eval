@@ -87,3 +87,8 @@ def test_cli_tick_writes_and_rejects_unknown(tmp_path, capsys):
     assert b"\r\n" not in plan.read_bytes() and b"- [x]" in plan.read_bytes()
     assert progress.main(["tick", "1", "9"], root=root) == 1
     assert "checkpoint 9" in capsys.readouterr().err
+
+
+def test_update_readme_fills_an_empty_block():
+    r = "a\n<!-- progress:start -->\n<!-- progress:end -->\nb\n"
+    assert update_readme(r, "NEW") == "a\n<!-- progress:start -->\nNEW\n<!-- progress:end -->\nb\n"

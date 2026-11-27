@@ -92,3 +92,9 @@ def test_cli_tick_writes_and_rejects_unknown(tmp_path, capsys):
 def test_update_readme_fills_an_empty_block():
     r = "a\n<!-- progress:start -->\n<!-- progress:end -->\nb\n"
     assert update_readme(r, "NEW") == "a\n<!-- progress:start -->\nNEW\n<!-- progress:end -->\nb\n"
+
+
+def test_update_readme_handles_crlf():
+    r = "a\r\n<!-- progress:start -->\r\nold\r\n<!-- progress:end -->\r\nb\r\n"
+    out = update_readme(r, "L1\nL2")
+    assert out == "a\r\n<!-- progress:start -->\r\nL1\r\nL2\r\n<!-- progress:end -->\r\nb\r\n"

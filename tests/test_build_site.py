@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from build_site import build, export_page, render_index
-from helpers import ROOT, summary_fixture
+from helpers import FIXTURES, summary_fixture
 from pages import PageMeta, read_page_meta
 
 
@@ -32,13 +32,14 @@ def test_build_without_export(tmp_path):
 
 
 def test_export_demo_page(tmp_path):
-    out = export_page(read_page_meta(ROOT / "gallery/demo.py"), "gallery", tmp_path)
-    assert out == tmp_path / "gallery/demo.html" and "<html" in out.read_text(encoding="utf-8").lower()
+    out = export_page(read_page_meta(FIXTURES / "demo_page.py"), "gallery", tmp_path)
+    assert out == tmp_path / "gallery/demo_page.html" and "<html" in out.read_text(encoding="utf-8").lower()
 
 
 def test_no_export_keeps_previous_exports(tmp_path):
     out = tmp_path / "_site"
     (out / "gallery").mkdir(parents=True)
     (out / "gallery" / "old.html").write_text("<html></html>", encoding="utf-8")
+    (out / ".nojekyll").write_bytes(b"")  # every previous build leaves this marker
     build(out, export=False)
     assert (out / "gallery" / "old.html").exists() and (out / "index.html").exists()

@@ -21,7 +21,7 @@ from textio import read_exact, write_exact
 from weekly import WeeklyEntry, read_weekly
 
 _FINISHED = (Status.DONE, Status.SKIPPED)
-_README_BLOCK = re.compile(r"(<!-- progress:start -->\n)(?:.*?\n)?(<!-- progress:end -->)", re.DOTALL)
+_README_BLOCK = re.compile(r"(<!-- progress:start -->\r?\n)(?:.*?\n)?(<!-- progress:end -->)", re.DOTALL)
 
 
 @dataclass(frozen=True)
@@ -126,9 +126,13 @@ def render_status(s: Summary) -> str:
 
 
 def update_readme(readme: str, block: str) -> str:
-    if not _README_BLOCK.search(readme):
+    """Replace the text between the progress markers, keeping the README's line endings (LF or CRLF)."""
+    m = _README_BLOCK.search(readme)
+    if not m:
         raise ValueError("README is missing progress markers")
-    return _README_BLOCK.sub(lambda m: m.group(1) + block + "\n" + m.group(2), readme, count=1)
+    eol = "\r\n" if m.group(1).endswith("\r\n") else "\n"
+    body = eol.join(block.split("\n")) + eol
+    return readme[: m.start()] + m.group(1) + body + m.group(2) + readme[m.end():]
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -154,9 +158,11 @@ def main(argv: list[str], root: Path | None = None) -> int:
             print(render_status(summarize_repo(args.today, root)))
         elif args.cmd == "readme":
             path = readme_file(root)
-            block = render_markdown(summarize_repo(args.today, root))
-            write_exact(path, update_readme(read_exact(path), block))
+            summary = summarize_repo(args.today, root)
+            write_exact(path, update_readme(read_exact(path), render_markdown(summary)))
             print("README progress updated")
+            for warning in summary.warnings:
+                print(f"Warning: {warning}", file=sys.stderr)
         elif args.cmd == "set-status":
             path = stage_config(CURRENT_STAGE, root).schedule
             new = set_status(read_exact(path), args.week, Status.parse(args.status))

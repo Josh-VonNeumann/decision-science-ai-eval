@@ -1,9 +1,9 @@
 import pytest
 
 from checkpoints import parse_checkpoints, tick
-from helpers import ROOT
+from helpers import FIX_PLAN
 
-PLAN = ROOT / "plans" / "統計與量化分析學習計畫.md"
+PLAN = FIX_PLAN
 
 
 def test_real_plan_checkpoints():

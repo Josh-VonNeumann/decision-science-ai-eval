@@ -12,7 +12,7 @@ argument-hint: "<NUMBER>"
    - Stage 1, checkpoint 4: a hierarchical model in PyMC/Stan.
 2. **Before the user starts**, state:
    - one concrete task. For checkpoint 1, for example: "baseline conversion 5%, smallest effect worth detecting +1 point, α = 0.05; by simulation, find the power at n = 2,000 per arm and the n for 80% power."
-   - the pass criteria (what a correct answer must contain);
+   - the pass criteria. Phrase them as what must be **demonstrated** (e.g. "a simulation whose rejection rate you can explain", "states which quantity is random in each interval"), never as the expected result, formula or number. Stating the answer up front would turn the test into copying.
    - the rule: book closed. Notes and the internet are also off-limits unless the checkpoint says otherwise.
 3. The user answers in chat, or in a scratch notebook under `private/` or `notebooks/`. Give no hints unless asked; if asked, give the smallest hint and note it in the record.
 4. Judge against the stated criteria only. Verdict: **pass** or **not yet**.

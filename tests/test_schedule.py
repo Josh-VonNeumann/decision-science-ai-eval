@@ -2,10 +2,10 @@ from datetime import date
 
 import pytest
 
-from helpers import ROOT
+from helpers import FIX_SCHEDULE
 from schedule import ScheduleError, Status, load_schedule, parse_schedule, set_status
 
-REAL = ROOT / "plans" / "階段一課表.md"
+REAL = FIX_SCHEDULE
 
 
 def test_real_schedule_has_26_weeks():

@@ -20,6 +20,7 @@ from urllib.parse import quote
 from config import ROOT, plan_file
 from pages import PageMeta, PageMetaError, read_page_meta
 from progress import Summary, headline, summarize_repo
+from schedule import ScheduleError
 from textio import read_exact, write_exact
 
 REPO_URL = "https://github.com/Josh-VonNeumann/decision-science-ai-eval"
@@ -120,6 +121,8 @@ def build(out: Path, export: bool = True) -> None:
     out = out.resolve()
     if out == ROOT or out in ROOT.parents:
         raise BuildError(f"refusing to delete {out}")
+    if out.is_dir() and any(out.iterdir()) and not (out / ".nojekyll").exists():
+        raise BuildError(f"refusing to write into {out}: it is not empty and is not a previous site build")
     if export and out.exists():  # a full build starts clean; --no-export keeps earlier exports
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -145,7 +148,10 @@ def main(argv: list[str]) -> int:
     args = p.parse_args(argv)
     try:
         build(args.out, export=not args.no_export)
-    except (BuildError, PageMetaError) as e:
+    except KeyError as e:
+        print(e.args[0] if e.args else str(e), file=sys.stderr)
+        return 1
+    except (BuildError, PageMetaError, ScheduleError, ValueError, OSError) as e:
         print(e, file=sys.stderr)
         return 1
     return 0

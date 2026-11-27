@@ -40,7 +40,11 @@ class PageMeta:
 
 
 def read_page_meta(path: Path) -> PageMeta | None:
-    m = _BLOCK.search(path.read_text(encoding="utf-8"))
+    try:
+        text = path.read_text(encoding="utf-8-sig")  # -sig: PowerShell 5.1 writes a BOM
+    except UnicodeDecodeError:
+        raise PageMetaError(f"{path.name}: not UTF-8; save it as UTF-8") from None
+    m = _BLOCK.search(text)
     if not m:
         return None
     body = "\n".join(line[2:] if line.startswith("# ") else line[1:] for line in m.group(1).splitlines())

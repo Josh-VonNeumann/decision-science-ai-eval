@@ -4,7 +4,7 @@ import dataclasses
 import pytest
 
 from config import stage_config
-from helpers import ROOT, copy_repo_bits
+from helpers import FIX_SCHEDULE, ROOT, copy_repo_bits
 from new_week import create_week_notebook, render_notebook
 from schedule import ScheduleError, load_schedule
 
@@ -28,12 +28,12 @@ def test_never_overwrites(tmp_path):
 
 
 def test_all_26_weeks_parse():
-    for w in load_schedule(S1.schedule):
+    for w in load_schedule(FIX_SCHEDULE):
         ast.parse(render_notebook(TPL, w, 1))
 
 
 def test_hostile_cell_text_still_parses():
-    w = dataclasses.replace(load_schedule(S1.schedule)[0], exercise='say """hi""" \\')
+    w = dataclasses.replace(load_schedule(FIX_SCHEDULE)[0], exercise='say """hi""" \\')
     ast.parse(render_notebook(TPL, w, 1))
 
 

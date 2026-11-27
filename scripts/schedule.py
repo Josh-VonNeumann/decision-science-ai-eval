@@ -11,7 +11,7 @@ from enum import Enum
 from pathlib import Path
 
 _PIPE = re.compile(r"(?<!\\)\|")
-_ROW = re.compile(r"^\s*(\d+)（")
+_ROW = re.compile(r"^\s*(\d+)\s*[（(]")
 _ISO_DATE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 _COLUMNS = 6  # week, topic, reading, exercise, side project, status
 
@@ -107,6 +107,8 @@ def parse_schedule(text: str) -> list[Week]:
                 status=status,
             )
         )
+    if not weeks:
+        raise ScheduleError("no week rows found; each row's first cell must look like '1（11/30）' or '1 (11/30)'")
     return weeks
 
 

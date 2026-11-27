@@ -28,7 +28,11 @@ def _front_matter(text: str) -> dict[str, str] | None:
 
 
 def _read_one(path: Path) -> WeeklyEntry:
-    fields = _front_matter(path.read_text(encoding="utf-8"))
+    try:
+        text = path.read_text(encoding="utf-8-sig")  # -sig: PowerShell 5.1 writes a BOM
+    except UnicodeDecodeError:
+        return WeeklyEntry(path, 1, None, 0.0, (f"{path.name}: not UTF-8; hours not counted",))
+    fields = _front_matter(text)
     if fields is None:
         return WeeklyEntry(path, 1, None, 0.0, (f"{path.name}: no front matter; hours not counted",))
     warnings: list[str] = []

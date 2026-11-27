@@ -1,0 +1,24 @@
+# Python environment (a junction to a folder outside OneDrive, so no trailing slash)
+.venv
+__pycache__/
+.pytest_cache/
+
+# marimo and site build output
+__marimo__/
+_site/
+
+# Books, PDFs and slides stay local; only the index is tracked
+materials/*
+!materials/README.md
+
+# Private notes
+private/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Office / LibreOffice lock files, OS files
+~$*
+.~lock.*#
+Thumbs.db
+.DS_Store

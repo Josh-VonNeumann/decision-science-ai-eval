@@ -1,0 +1,18 @@
+[project]
+name = "decision-science-ai-eval"
+version = "0.1.0"
+description = "Learning log and interactive simulations: decision science x AI evaluation"
+requires-python = ">=3.12"
+dependencies = ["marimo>=0.25", "numpy", "scipy", "pandas", "matplotlib", "altair"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+bayes = ["pymc", "arviz"]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["tests"]

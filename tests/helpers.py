@@ -30,10 +30,12 @@ def real_weeks(done=(), skipped=()):
 
 
 def summary_fixture():
-    """A Summary for 2026-12-21 with nothing done, no checkpoints, no hours."""
+    """A Summary for 2026-12-21: nothing done, the real 4 stage-1 checkpoints unticked, no hours."""
     from datetime import date
 
+    from checkpoints import parse_checkpoints
     from config import stage_config
     from progress import summarize
 
-    return summarize(real_weeks(), [], [], stage_config(1), date(2026, 12, 21))
+    plan = (ROOT / "plans" / "統計與量化分析學習計畫.md").read_text(encoding="utf-8")
+    return summarize(real_weeks(), parse_checkpoints(plan)[1], [], stage_config(1), date(2026, 12, 21))

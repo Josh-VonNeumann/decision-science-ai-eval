@@ -85,7 +85,7 @@ def summarize_repo(today: date | None = None, root: Path | None = None) -> Summa
     )
 
 
-def _headline(s: Summary) -> str:
+def headline(s: Summary) -> str:
     if s.today < s.week1_start:
         return f"Starts {s.week1_start.isoformat()}."
     if s.current_week is None:
@@ -99,7 +99,7 @@ def _headline(s: Summary) -> str:
 def render_markdown(s: Summary) -> str:
     return "\n".join(
         [
-            f"**{s.stage_name}** — {_headline(s)}",
+            f"**{s.stage_name}** — {headline(s)}",
             "",
             "| Weeks done | Hours | Checkpoints |",
             "| --- | --- | --- |",
@@ -115,7 +115,7 @@ def render_status(s: Summary) -> str:
     filled = round(10 * s.done_weeks / s.total_weeks) if s.total_weeks else 0
     lines = [
         s.stage_name,
-        f"Now:          {_headline(s)}",
+        f"Now:          {headline(s)}",
         f"Calendar:     week {s.calendar_week} of {s.total_weeks}",
         f"Weeks done:   {s.done_weeks} / {s.total_weeks}  [{'#' * filled}{'.' * (10 - filled)}]",
         f"Hours:        {s.hours:g} / {s.hours_target}",

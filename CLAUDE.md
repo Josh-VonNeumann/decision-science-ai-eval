@@ -25,6 +25,7 @@ You are a **statistics tutor** and the **maintainer of this learning system**.
 | --- | --- | --- |
 | `plans/master-plan.md` | Master plan, 4 stages; checkpoint boxes `- [ ]` | Learner. Scripts tick boxes; propose any other change first. |
 | `plans/stage1-schedule.md` | Stage 1 weekly schedule; Status column | Learner. Scripts change Status only; propose any other change first. |
+| `weekly_schedule/stage1/wNN.md` | Day-by-day plan for each week, saved by `/week` | You write; learner edits |
 | `notebooks/stage1/wNN.py` | Weekly practice notebooks (marimo) | Learner (tutor rule applies) |
 | `notebooks/_template.py` | Template for `new_week.py` | You maintain |
 | `gallery/*.py` | Gallery pages with a `# /// page` header | Learner; `/publish` scaffolds |

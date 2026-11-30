@@ -21,6 +21,7 @@ _Updated 2026-11-27_
 | Path | What it holds |
 | --- | --- |
 | [`plans/`](plans/) | The master plan and the week-by-week Stage 1 schedule. The schedule's Status column and the plan's checkboxes are the single source of truth for progress. |
+| [`weekly_schedule/`](weekly_schedule/) | The day-by-day plan for each week, written at the start of the week. |
 | [`notebooks/`](notebooks/) | One [marimo](https://marimo.io) practice notebook per week: simulations, one figure, a 30-second explanation. |
 | [`gallery/`](gallery/) | Statistical Intuition Gallery: polished interactive pages, published to the site. |
 | [`articles/`](articles/) | Monthly write-ups, published to the site. |
@@ -38,7 +39,7 @@ About seven hours a week. Each week starts with `/week` and ends with `/weekly-r
 
 | When | What I do | How | Recorded in |
 | --- | --- | --- | --- |
-| Mon, start | Get the week's plan | `/week`: day-by-day plan, creates the notebook, marks the week In progress | Schedule Status column |
+| Mon, start | Get the week's plan | `/week`: day-by-day plan, creates the notebook, marks the week In progress | `weekly_schedule/stage1/wNN.md`, Status column |
 | Mon–Thu (~4 h) | Read the textbook. Per concept: write "What I expect to see", design the simulation myself, then write "What I actually saw" | `uv run marimo edit notebooks/stage1/wNN.py`; Claude explains and reviews, hints first | `notebooks/stage1/wNN.py` |
 | Fri (~1 h) | A paper or a lecture video | Copy `papers/_template.md` to `papers/<slug>.md` | `papers/` |
 | Sat–Sun (~2 h) | Turn the week's best simulation into a gallery page | `/publish notebooks/stage1/wNN.py` | `gallery/<slug>.py` |

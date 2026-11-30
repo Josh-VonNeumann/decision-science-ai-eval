@@ -17,7 +17,7 @@ def _(mo):
     mo.md(r"""
     # Week 1 — Linear algebra intuition (I)
 
-    Stage 1 · starts 2026-11-30
+    Stage 1 · starts 2026-12-07
 
     **Reading:** 3Blue1Brown, *Essence of Linear Algebra*, first half: vectors, linear transformations, matrix multiplication, determinants, inverse matrices and null space, dot products
 

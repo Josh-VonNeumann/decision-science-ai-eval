@@ -7,13 +7,13 @@ A two-year learning log in statistics, causal inference and AI evaluation. Every
 ## Progress
 
 <!-- progress:start -->
-**Stage 1 · Rebuilding statistical inference** — Starts 2026-11-30.
+**Stage 1 · Rebuilding statistical inference** — Starts 2026-12-07.
 
 | Weeks done | Hours | Checkpoints |
 | --- | --- | --- |
 | 0 / 26 | 0 / 180 | 0 / 4 |
 
-_Updated 2026-11-27_
+_Updated 2026-12-01_
 <!-- progress:end -->
 
 ## What's here
@@ -47,7 +47,7 @@ About seven hours a week. Each week starts with `/week` and ends with `/weekly-r
 
 ### Less often
 
-- **Checkpoint weeks (9, 10, 13, 23, 26):** `/checkpoint N`, book closed. The box is ticked only on a pass.
+- **Checkpoint weeks (9, 11, 13, 23, 26):** `/checkpoint N`, book closed. The box is ticked only on a pass.
 - **Monthly:** one article in `articles/` on the month's most striking concept.
 - **End of each quarter (around weeks 13 and 26):** `/quarterly-review`.
 
@@ -58,7 +58,7 @@ About seven hours a week. Each week starts with `/week` and ends with `/weekly-r
 - A week isn't over because the calendar moved on. Unfinished means it stays In progress, and the next `/week` picks it up. More than 2 weeks behind: extend Stage 1, never compress it.
 - Pushing to `main` publishes the site.
 
-Stage 1 (weeks 1–26, from 2026-11-30) rebuilds statistical inference through simulation: *All of Statistics* for frequentist inference, then *Statistical Rethinking* for Bayesian modelling. See the [master plan](plans/master-plan.md) and the [Stage 1 schedule](plans/stage1-schedule.md).
+Stage 1 (weeks 1–26, from 2026-12-07) rebuilds statistical inference through simulation: *All of Statistics* for frequentist inference, then *Statistical Rethinking* for Bayesian modelling. See the [master plan](plans/master-plan.md) and the [Stage 1 schedule](plans/stage1-schedule.md).
 
 ## Running it locally
 

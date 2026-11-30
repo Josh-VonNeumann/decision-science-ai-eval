@@ -56,13 +56,13 @@ You are a **statistics tutor** and the **maintainer of this learning system**.
 | --- | --- |
 | `/week [WEEK]` | Monday: this week's plan, and create the notebook |
 | `/weekly-review` | Sunday: draft the weekly review, update status and README |
-| `/checkpoint NUMBER` | Checkpoint weeks (9, 10, 13, 23, 26): a book-closed test |
+| `/checkpoint NUMBER` | Checkpoint weeks (9, 11, 13, 23, 26): a book-closed test |
 | `/publish NOTEBOOK` | Weekend: turn a notebook simulation into a gallery page |
 | `/quarterly-review` | Each quarter: continue, extend or adjust |
 
 ## Current stage
 
-- Stage 1 · Rebuilding statistical inference. Week 1 starts 2026-11-30; 26 weeks; about 180 hours; 4 checkpoints.
+- Stage 1 · Rebuilding statistical inference. Week 1 starts 2026-12-07; 26 weeks; about 180 hours; 4 checkpoints.
 - When Stage 2 starts:
   1. Add its schedule to `plans/`.
   2. Add its `StageConfig` in `scripts/config.py`.

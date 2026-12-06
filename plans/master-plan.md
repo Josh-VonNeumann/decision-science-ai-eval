@@ -1,6 +1,6 @@
 # Statistics and Quantitative Analysis Learning Plan: Decision Science × AI Evaluation
 
-Last updated: 2026-11-27 (English translation of the 2026-11-26 version)
+Last updated: 2026-12-07 (months 22–24 readings left to choose later; based on the English translation of the 2026-11-26 version)
 
 ## Overview
 
@@ -108,7 +108,7 @@ The goal is to design credible evaluations, with error bars, for AI products or 
 | Months 16–17 | Intuition for machine learning and LLMs: neural networks, Transformers and attention, model evaluation and cross-validation | 3Blue1Brown's neural network series; James et al., *An Introduction to Statistical Learning with Python*, selected model-evaluation chapters |
 | Months 18–19 | Measurement theory: reliability, validity, inter-rater agreement (Cohen's kappa, Krippendorff's alpha), an introduction to item response theory | Wallach et al., "Evaluating Generative AI Systems is a Social Science Measurement Challenge"; the measurement chapters of my social psychology studies |
 | Months 20–21 | Uncertainty quantification: conformal prediction, using a small amount of human labelling to calibrate a large amount of AI labelling | Angelopoulos & Bates, "A Gentle Introduction to Conformal Prediction"; Angelopoulos et al., "Prediction-Powered Inference" |
-| Months 22–24 | LLM and agent evaluation: error bars on evals, biases of LLM judges, pairwise comparison and the Bradley-Terry model, shrinking benchmarks with IRT, the causal effect of an agent after launch | Miller, "Adding Error Bars to Evals"; Zheng et al., "Judging LLM-as-a-Judge"; Chiang et al., "Chatbot Arena"; Polo et al., "tinyBenchmarks" |
+| Months 22–24 | LLM and agent evaluation: error bars on evals, biases of LLM judges, pairwise comparison and the Bradley-Terry model, shrinking benchmarks with IRT, the causal effect of an agent after launch | Chosen in month 21, because this field turns over every couple of years. Candidates as of 2026: Miller, "Adding Error Bars to Evals"; Zheng et al., "Judging LLM-as-a-Judge"; Chiang et al., "Chatbot Arena"; Polo et al., "tinyBenchmarks" |
 
 **Side project: agent evaluation with error bars.** Pick a concrete task (for example customer-support replies, or a data-analysis agent) and compare two models or two prompts:
 

@@ -20,6 +20,13 @@ def test_week1_renders_and_parses(tmp_path):
     assert "{{" not in src
 
 
+def test_template_has_derivation_and_exercises_before_concepts():
+    # The plan: theory first. Derive the key result and work exercises, then simulate.
+    assert "## Derivation and exercises" in TPL
+    assert TPL.index("## Derivation and exercises") < TPL.index("## Concept 1")
+    assert "**Redone from memory:**" in TPL
+
+
 def test_never_overwrites(tmp_path):
     root = copy_repo_bits(tmp_path)
     path, _ = create_week_notebook(1, root=root)

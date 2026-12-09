@@ -8,7 +8,7 @@ description: End-of-week review. Read the week's notebook and commits, draft pro
 2. Read `notebooks/stage1/wNN.py`. Then run `git log --since=<date of the previous review file, or the week's start date if there is none> --stat`.
 3. Ask the user, in one message:
    - Roughly how many hours did you spend this week?
-   - What is still unclear? Mention what you noticed: empty concept cells, a missing 30-second explanation, a simulation with an obvious gap.
+   - What is still unclear? Mention what you noticed: an empty derivation or exercises section, empty concept cells, a missing 30-second explanation, a simulation with an obvious gap.
    - Is the week done? Or should it stay in progress, or be skipped?
 4. Draft `progress/weekly/<ISO year>-W<ww>.md` from `progress/weekly/_template.md`. Use the ISO week of **today's date (the review date)**, not the schedule week's start date. A schedule week that carries over then gets one file per calendar week, and the files never overwrite each other.
    - Fill the front matter: `stage`, `week` (the schedule week number), `hours` (this calendar week only).

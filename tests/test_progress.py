@@ -32,7 +32,7 @@ def test_behind_and_counts():
         3, 4, 1, 2, 6.5, 1,
     )
     md = render_markdown(s)
-    assert all(t in md for t in ["2 / 26", "6.5 / 180", "1 / 4", "1 behind"])
+    assert all(t in md for t in ["2 / 26", f"6.5 / {S1.hours_target}", "1 / 4", "1 behind"])
 
 
 def test_after_end_and_all_done():
@@ -58,7 +58,7 @@ def test_cli_survives_cp950_console():  # Review Focus 1
         [sys.executable, "scripts/progress.py", "status", "--today", "2026-12-21"],
         cwd=ROOT, env=env, capture_output=True,
     )
-    assert r.returncode == 0 and b"26" in r.stdout
+    assert r.returncode == 0 and b"Weeks done:" in r.stdout
 
 
 def test_cli_set_status_rejects_unknown_value(tmp_path, capsys):  # Review Focus 2

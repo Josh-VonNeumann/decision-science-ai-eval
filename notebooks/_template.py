@@ -31,6 +31,26 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    ## Derivation and exercises
+
+    **Key result:** _the result this week rests on, and where it is in the book_
+
+    **Derivation in my own notation** (`$...$` inline, `$$...$$` on its own line):
+
+    **Exercises** (pen and paper, about an hour this week):
+
+    | Exercise | Done | Where I got stuck |
+    | --- | --- | --- |
+    |  |  |  |
+
+    **Redone from memory:** _in week 4 of the month, redo the key derivation with the book closed and note what I could not reconstruct_
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ## Concept 1: _name_
 
     **What I expect to see:**

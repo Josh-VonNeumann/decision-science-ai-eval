@@ -1,17 +1,17 @@
 # Decision Science × AI Evaluation
 
-A two-year learning log in statistics, causal inference and AI evaluation. Every important result gets a simulation, and the best simulations become interactive pages.
+A long-term learning log (about four and a half years at seven hours a week) in statistics, causal inference and AI evaluation. Every important result gets a simulation, and the best simulations become interactive pages.
 
 **Site: [Statistical Intuition Gallery](https://josh-vonneumann.github.io/decision-science-ai-eval/)**: interactive simulations that run Python in your browser.
 
 ## Progress
 
 <!-- progress:start -->
-**Stage 1 · Rebuilding statistical inference** — Starts 2026-12-14.
+**Stage 1 · Shared statistical foundations** — Starts 2026-12-14.
 
 | Weeks done | Hours | Checkpoints |
 | --- | --- | --- |
-| 0 / 26 | 0 / 180 | 0 / 4 |
+| 0 / 58 | 0 / 364 | 0 / 8 |
 
 _Updated 2026-12-09_
 <!-- progress:end -->
@@ -40,25 +40,25 @@ About seven hours a week. Each week starts with `/week` and ends with `/weekly-r
 | When | What I do | How | Recorded in |
 | --- | --- | --- | --- |
 | Mon, start | Get the week's plan | `/week`: day-by-day plan, creates the notebook, marks the week In progress | `weekly_schedule/stage1/wNN.md`, Status column |
-| Mon–Thu (~4 h) | Read the textbook. Per concept: write "What I expect to see", design the simulation myself, then write "What I actually saw" | `uv run marimo edit notebooks/stage1/wNN.py`; Claude explains and reviews, hints first | `notebooks/stage1/wNN.py` |
+| Mon–Thu (~4 h) | Read the textbook, derive the key result, and work a few exercises (about an hour a week). Per concept: write "What I expect to see", design the simulation myself, then write "What I actually saw" | `uv run marimo edit notebooks/stage1/wNN.py`; Claude explains and reviews, hints first | `notebooks/stage1/wNN.py` |
 | Fri (~1 h) | A paper or a lecture video | Copy `papers/_template.md` to `papers/<slug>.md` | `papers/` |
 | Sat–Sun (~2 h) | Turn the week's best simulation into a gallery page | `/publish notebooks/stage1/wNN.py` | `gallery/<slug>.py` |
 | Sun, end | Fill "One figure", "30-second explanation", "Still unclear"; then review | `/weekly-review`: asks hours, what's unclear, done or not; asks before commit and push | `progress/weekly/YYYY-Www.md`, Status, this README |
 
 ### Less often
 
-- **Checkpoint weeks (10, 11, 13, 23, 26):** `/checkpoint N`, book closed. The box is ticked only on a pass.
-- **Monthly:** one article in `articles/` on the month's most striking concept.
-- **End of each quarter (around weeks 13 and 26):** `/quarterly-review`.
+- **Checkpoint weeks (8, 22, 26, 31, 35, 48, 57, and all remaining in 58):** `/checkpoint N`, book closed. The box is ticked only on a pass.
+- **Monthly:** at least one public piece, a gallery page or an article in `articles/`, on the month's most striking concept.
+- **Review weeks (14, 27, 40, 53):** `/quarterly-review`, redo one old result without notes, catch up. Week 9 is a Lunar New Year buffer.
 
 ### Rules
 
 - Keep a rough tally of hours during the week. The review's front matter is the only place hours are stored.
 - Mention the Friday reading in the review. It drafts from the notebook and commits, so an uncommitted paper note is easy to miss.
-- A week isn't over because the calendar moved on. Unfinished means it stays In progress, and the next `/week` picks it up. More than 2 weeks behind: extend Stage 1, never compress it.
+- A week isn't over because the calendar moved on. Unfinished means it stays In progress, and the next `/week` picks it up. Behind: use the review weeks first, then let the end date move. Weekly hours stay at seven.
 - Pushing to `main` publishes the site.
 
-Stage 1 (weeks 1–26, from 2026-12-14) rebuilds statistical inference through simulation: *All of Statistics* for frequentist inference, then *Statistical Rethinking* for Bayesian modelling. See the [master plan](plans/master-plan.md) and the [Stage 1 schedule](plans/stage1-schedule.md).
+The plan has five stages over 53 study months: shared statistical foundations, causal inference and experimentation, AI evaluation and measurement (equal weight with causal inference), practical business applications, and replication with a capstone. Stage 1 (weeks 1–58, from 2026-12-14) rebuilds the foundations by derivation and simulation: linear algebra and probability, *All of Statistics* for frequentist inference and regression, *Statistical Rethinking* for Bayesian modelling, and *ISLP* for prediction. See the [master plan](plans/master-plan.md) and the [Stage 1 schedule](plans/stage1-schedule.md).
 
 ## Running it locally
 

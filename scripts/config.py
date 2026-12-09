@@ -20,10 +20,10 @@ def stage_config(stage: int = CURRENT_STAGE, root: Path = ROOT) -> StageConfig:
     if stage == 1:
         return StageConfig(
             number=1,
-            name="Stage 1 · Rebuilding statistical inference",
+            name="Stage 1 · Shared statistical foundations",
             schedule=root / "plans" / "stage1-schedule.md",
             notebooks=root / "notebooks" / "stage1",
-            hours_target=180,
+            hours_target=364,
         )
     raise KeyError(f"stage {stage} has no schedule yet; add it to scripts/config.py")
 

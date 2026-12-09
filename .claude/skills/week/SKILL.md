@@ -21,8 +21,8 @@ argument-hint: "[WEEK]"
    - the notebook path and `uv run marimo edit <path>`
    - this week's gallery task
    - one reminder, if relevant:
-     - A checkpoint falls this week: checkpoint 3 in week 9, 1 in week 11, 2 in week 13, 4 in week 23, all of them in week 26.
-     - Week 10 or week 25 is a buffer week.
+     - A checkpoint falls this week: checkpoint 3 in week 10, 1 in week 11, 2 in week 13, 4 in week 23, all of them in week 26.
+     - Week 9 or week 25 is a buffer week.
      - Week 14 needs PyMC: `uv sync --group bayes`.
      - The user is more than 2 weeks behind. Then quote the plan's rule: extend the stage; never compress Stage 1.
 8. Save the plan to `weekly_schedule/stage<S>/wNN.md` (two-digit week, like the notebook). Create the folder if it's missing. Use this layout:

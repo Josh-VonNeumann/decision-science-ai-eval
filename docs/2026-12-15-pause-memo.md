@@ -23,7 +23,7 @@ Whether arithmetic tensor geometry will matter as a theory is still open. Michae
 
 ## My own experience
 
-I also have an applied probability paper. I started it for fun, with no plan to publish, and the result startled me a little. I chose the broad direction. LLMs did the rest: the specific problem, the research and the writing.
+I also have an [applied probability paper](https://github.com/Josh-VonNeumann/mean-median-gap). I started it for fun, with no plan to publish, and the result startled me a little. I chose the broad direction. LLMs did the rest: the specific problem, the research and the writing.
 
 The main theorem is verified in Lean. Other parts of the paper still rest on written proofs. The first version also compiled in Lean, but a line-by-line comparison showed that it did not fully cover the main conclusions. A later version closed that gap for the main theorem.
 

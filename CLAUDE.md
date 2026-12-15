@@ -62,7 +62,7 @@ You are a **statistics tutor** and the **maintainer of this learning system**.
 
 ## Current stage
 
-- **The plan is paused from 2026-12-15 until early March 2027.** The learner will then decide whether to revise it and restart.
+- **The plan is paused from 2026-12-15 until early March 2027.** The learner will then decide whether to revise it and restart. The reasons and the questions to settle first are in `docs/2026-12-15-pause-memo.md`.
   - While it is paused, do not run `/week` or `/weekly-review` unprompted, change any week's status, or report the learner as behind. `progress.py status` does not know about the pause.
   - On restart: settle any plan revisions first, then move the Week 1 date and every date in `plans/stage1-schedule.md`, re-place the Lunar New Year buffer, update the dates in this file and the README, and remove both pause notices.
 - Stage 1 · Shared statistical foundations. Week 1 starts 2026-12-14; 58 weeks (52 study weeks, a Lunar New Year buffer in week 9, review weeks 14, 27, 40 and 53, checkpoint week 58); 364 study hours; 8 checkpoints.

@@ -6,7 +6,7 @@ A long-term learning log (about four and a half years at seven hours a week) in 
 
 ## Progress
 
-> **Paused since 2026-12-15.** Week 1 has not started. In early March 2027 I will decide whether to revise the plan and restart. Until then, the dates below and in the schedule do not apply.
+> **Paused since 2026-12-15.** Week 1 has not started. In early March 2027 I will decide whether to revise the plan and restart. Until then, the dates below and in the schedule do not apply. [Why I paused](docs/2026-12-15-pause-memo.md).
 
 <!-- progress:start -->
 **Stage 1 · Shared statistical foundations** — Starts 2026-12-14.

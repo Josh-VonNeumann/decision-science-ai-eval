@@ -1,6 +1,6 @@
 # Why I paused the plan
 
-2026-12-15. Drafted with Claude from our conversation.
+2026-12-15. Drafted with Claude from our conversation. "My own experience" was updated on 2026-12-16.
 
 **Decision:** the plan is paused until early March 2027. I will then decide whether to revise it and restart. Week 1 had not started, so nothing is lost.
 
@@ -23,15 +23,17 @@ Whether arithmetic tensor geometry will matter as a theory is still open. Michae
 
 ## My own experience
 
-I also have an applied probability paper that I think is publishable. I chose the broad direction. LLMs did the rest: the specific problem, the research and the writing. The Lean formalization succeeded.
+I also have an applied probability paper. I started it for fun, with no plan to publish, and the result startled me a little. I chose the broad direction. LLMs did the rest: the specific problem, the research and the writing.
+
+The main theorem is verified in Lean. Other parts of the paper still rest on written proofs. The first version also compiled in Lean, but a line-by-line comparison showed that it did not fully cover the main conclusions. A later version closed that gap for the main theorem.
 
 I got there without starting Stage 1. That weakens one reason for deriving everything by hand, which is being able to produce proofs.
 
-A Lean proof does not settle everything. Still to check:
+A Lean proof does not settle everything:
 
-- Does the formal statement say what the paper claims?
-- Is the result new?
-- Are the assumptions reasonable where the result would be applied?
+- Does the formal statement say what the paper claims? Claude compared the two and found that it does for the main theorem. No independent expert has checked.
+- Is the result new? Not known. A few searches found no identical result, which is weak evidence.
+- Are the assumptions reasonable where the result would be applied? Not checked.
 
 ## Questions for March
 
